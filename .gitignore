@@ -1,0 +1,9 @@
+# Generated search data (rebuild with: deno task prep)
+data/
+
+# Local overrides
+*.log
+
+# Cline files
+.clinerules/
+memory-bank/

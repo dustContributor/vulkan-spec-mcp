@@ -1,0 +1,32 @@
+{
+  "fmt": {
+    "semiColons": false,
+    "singleQuote": true,
+    "indentWidth": 2,
+    "lineWidth": 120,
+    "exclude": ["data/", "tests/fixtures/"]
+  },
+  "lint": {
+    "exclude": ["data/", "tests/fixtures/"],
+    "rules": {
+      "exclude": ["no-explicit-any"]
+    }
+  },
+  "test": {
+    "include": ["tests/"]
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.19",
+    "@modelcontextprotocol/sdk/server/index.js": "npm:@modelcontextprotocol/sdk@1.32.2/server/index.js",
+    "@modelcontextprotocol/sdk/server/stdio.js": "npm:@modelcontextprotocol/sdk@1.32.2/server/stdio.js",
+    "@modelcontextprotocol/sdk/types.js": "npm:@modelcontextprotocol/sdk@1.32.2/types.js"
+  },
+  "tasks": {
+    "prep": "deno run --allow-read --allow-write --allow-env --allow-net=registry.khronos.org tools/prep.js",
+    "start": "deno run --allow-read --allow-env main.js",
+    "test": "deno test --allow-read --allow-write --allow-env --allow-run",
+    "check": "deno check main.js",
+    "fmt": "deno fmt",
+    "lint": "deno lint"
+  }
+}

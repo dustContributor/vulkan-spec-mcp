@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Vulkan® Mini Spec 1.0.0</title>
+    <style>
+    .admonitionblock {
+      color: red;
+    }
+    </style>
+  </head>
+  <body>
+    <div id="toc" class="toc2">
+      <div id="toctitle">Table of Contents</div>
+      <ul class="sectlevel1">
+        <li><a href="#chapter">1. Chapter</a>
+<ul class="sectlevel2">
+<li><a href="#chapter-child">1.1. Child</a></li>
+</ul>
+        </li>
+      </ul>
+    </div>
+    <div id="content" class="loadable">
+      <script>
+      hideLoadableContent()
+      </script>
+      <div class="sect1">
+        <h2 id="chapter"><a class="anchor" href="#chapter"></a>1. Chapter</h2>
+        <div class="sectionbody">
+          <div class="paragraph">
+            <p>Intro text with <code>VkThing</code> and <strong class="purple">must</strong> be valid,
+plus 2<sup>32</sup>-1, Vulkan<sup>&#174;</sup> and H<sub>2</sub>O. See the
+<a href="https://example.com/spec">external reference</a> and
+<a href="#chapter-child">the child section</a>.</p>
+          </div>
+          <div class="openblock">
+            <div class="content">
+              <div class="paragraph">
+                <p>To do things, call:</p>
+              </div>
+              <div id="vkDoThing" class="listingblock">
+                <div class="content">
+                  <pre class="rouge highlight"><code data-lang="c"><span class="c1">// Provided by VK_VERSION_1_0</span>
+<span class="n">VkResult</span> <span class="nf">vkDoThing</span><span class="p">(</span>
+    <span class="n">VkDevice</span>                                    <span class="n">device</span><span class="p">,</span>
+    <span class="k">const</span> <span class="n">VkDoInfo</span><span class="o">*</span>                   <span class="n">pInfo</span><span class="p">);</span></code></pre>
+                </div>
+              </div>
+              <div class="ulist">
+                <ul>
+                  <li>
+                    <p><code>device</code> is the logical device that does things.</p>
+                  </li>
+                  <li>
+                    <p><code>pInfo</code> is a pointer to a <a href="#VkDoInfo">VkDoInfo</a> structure.</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="sidebarblock">
+                <div class="content">
+                  <div class="title">Valid Usage</div>
+                  <div class="ulist">
+                    <ul>
+                      <li>
+                        <p><a id="VUID-vkDoThing-device-00001" href="#VUID-vkDoThing-device-00001"></a> <span class="vuid">VUID-vkDoThing-device-00001</span><br>
+
+    <code>device</code> <strong class="purple">must</strong> be valid</p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="openblock">
+            <div class="content">
+              <div class="paragraph">
+                <p>The <code>VkDoInfo</code> structure is defined as:</p>
+              </div>
+              <div id="VkDoInfo" class="listingblock">
+                <div class="content">
+                  <pre class="rouge highlight"><code data-lang="c"><span class="c1">// Provided by VK_VERSION_1_0</span>
+<span class="k">typedef</span> <span class="k">struct</span> <span class="n">VkDoInfo</span> <span class="p">{</span>
+    <span class="n">VkStructureType</span>        <span class="n">sType</span><span class="p">;</span>
+    <span class="k">const</span> <span class="kt">void</span><span class="o">*</span>            <span class="n">pNext</span><span class="p">;</span>
+    <span class="n">VkDoFlags</span>              <span class="n">flags</span><span class="p">;</span>
+    <span class="kt">uint32_t</span>               <span class="n">count</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">VkDoInfo</span><span class="p">;</span></code></pre>
+                </div>
+              </div>
+              <div class="ulist">
+                <ul>
+                  <li>
+                    <p><code>flags</code> is a bitmask of <a href="#VkDoFlagBits">VkDoFlagBits</a>.</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="openblock">
+            <div class="content">
+              <div class="paragraph">
+                <p><code>VkDoFlagBits</code> is defined as:</p>
+              </div>
+              <div id="VkDoFlagBits" class="listingblock">
+                <div class="content">
+                  <pre class="rouge highlight"><code data-lang="c"><span class="c1">// Provided by VK_VERSION_1_0</span>
+<span class="k">typedef</span> <span class="k">enum</span> <span class="n">VkDoFlagBits</span> <span class="p">{</span>
+    <span class="n">VK_DO_FAST_BIT</span> <span class="o">=</span> <span class="mh">0x00000001</span><span class="p">,</span>
+  <span class="c1">// Provided by VK_EXT_mini</span>
+    <span class="n">VK_DO_SLOW_BIT</span> <span class="o">=</span> <span class="mh">0x00000002</span><span class="p">,</span>
+<span class="p">}</span> <span class="n">VkDoFlagBits</span><span class="p">;</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tableblock">
+            <table class="tableblock frame-all grid-all">
+              <caption class="title">Table 1. Values</caption>
+              <colgroup>
+                <col>
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="tableblock halign-left valign-top">Value</th>
+                  <th class="tableblock halign-left valign-top">Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tableblock halign-left valign-top">
+                    <p><code>0</code></p>
+                  </td>
+                  <td class="tableblock halign-left valign-top">
+                    <p>Zero</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <p>Spans both columns</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="admonitionblock note">
+            <table>
+              <tr>
+                <td class="icon">
+                  <div class="title">Note</div>
+                </td>
+                <td class="content">
+                  <div class="paragraph">
+                    <p>This is a note with a <a href="https://example.com/note">link</a>.</p>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="paragraph">
+            <p><a id="dup-anchor"></a> first paragraph.</p>
+          </div>
+          <div class="paragraph">
+            <p><a id="dup-anchor"></a> second paragraph.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sect2">
+        <h3 id="chapter-child"><a class="anchor" href="#chapter-child"></a>1.1. Child</h3>
+        <div class="sectionbody">
+          <div class="paragraph">
+            <p>Child text. Mentioning zorblax here.</p>
+          </div>
+          <div class="listingblock">
+            <div class="content">
+              <pre class="rouge highlight"><code>plain code block</code></pre>
+            </div>
+          </div>
+          <div class="sect3">
+            <h4 id="VK_EXT_mini"><a class="anchor" href="#VK_EXT_mini"></a>VK_EXT_mini</h4>
+            <div class="dlist">
+              <dl>
+                <dt class="hdlist1"><strong>Name String</strong></dt>
+                <dd>
+                  <p><code>VK_EXT_mini</code></p>
+                </dd>
+                <dt class="hdlist1"><strong>Extension Type</strong></dt>
+                <dd>
+                  <p>Device extension</p>
+                </dd>
+                <dt class="hdlist1"><strong>Registered Extension Number</strong></dt>
+                <dd>
+                  <p>999</p>
+                </dd>
+                <dt class="hdlist1"><strong>Revision</strong></dt>
+                <dd>
+                  <p>1</p>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="sect3">
+            <h4 id="chapter-notes" class="float">Notes</h4>
+            <div class="sectionbody">
+              <div class="paragraph">
+                <p>Floating heading text.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="footer">
+        <p>Footer text that must not be indexed.</p>
+      </div>
+    </div>
+  </body>
+</html>
