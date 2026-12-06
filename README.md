@@ -20,7 +20,7 @@ This project is **a toy project** made for practice. The goal was to have a very
 there is no compile step and no second runtime to install.
 
 For a more complete Vulkan MCP you can check out
-[the official tutorial](https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/02_environment_setup/01_introduction.html)
+[the official tutorial](https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/introduction.html)
 instead.
 
 ## AI disclaimer
