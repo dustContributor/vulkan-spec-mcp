@@ -9,12 +9,19 @@ model recall:
 
 - the full specification with extension appendices, VUIDs, limits and features
 - read-only, with no network access at query time, stdio transport
-- `deno task prep` downloads the spec when needed and builds `data/` in a single step; queries run locally against the
-  prebuilt index
 
 **Tested against Vulkan 1.4.370**, the registry `latest` build as of 2026-12-06. `deno task prep` follows `latest`
 unless you supply a local document, so a later clone can index a newer build; `manifest.json` (and `vkspec_status`)
 always report the version and sha256 actually indexed.
+
+## Project goals
+
+This project is **a toy project** made for practice. The goal was to have a very simple MCP that ran on Deno alone, so
+there is no compile step and no second runtime to install.
+
+For a more complete Vulkan MCP you can check out
+[the official tutorial](https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/02_environment_setup/01_introduction.html)
+instead.
 
 ## AI disclaimer
 
