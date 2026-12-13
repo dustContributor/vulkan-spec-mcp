@@ -1,4 +1,4 @@
-import { dirname, join } from 'node:path'
+import { dirname, join } from '@std/path'
 import { DATA_DIR, SPEC_FILE, SPEC_URL } from './config.js'
 import { formatBytes } from './utils.js'
 

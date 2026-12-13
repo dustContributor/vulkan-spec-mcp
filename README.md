@@ -13,9 +13,9 @@ the version and sha256 actually indexed.
 
 ## Project goals
 
-This is a practice project: a deliberately simple Deno-only MCP server with no compile step or second runtime. For a
-more complete implementation, see
-[the official tutorial](https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/introduction.html).
+This is a practice project: a deliberately simple Deno-only MCP server that runs from source with no required compile
+step or second runtime. An optional standalone executable can be built with Deno. For a more complete implementation,
+see [the official tutorial](https://docs.vulkan.org/tutorial/latest/AI_Assisted_Vulkan/introduction.html).
 
 ## AI disclaimer
 
@@ -25,7 +25,7 @@ found it quite useful; however, use it at your own discretion.
 
 ## Requirements
 
-- [Deno](https://deno.com/) 2.x (no other runtime or package manager). Either download and run Deno's executable as-is, 
+- [Deno](https://deno.com/) 2.x (no other runtime or package manager). Either download and run Deno's executable as-is,
   or add it to your path; it's that simple.
 - Network access may be needed on first use: `deno task prep` downloads the spec unless you supply a `vkspec.html`, and
   the first `deno task start`/`deno task test` fetches the pinned packages into Deno's module cache unless it is already
@@ -58,9 +58,11 @@ deno task prep --out <dir>                  # write artifacts elsewhere (also se
 deno task start   # or ./run.sh
 ```
 
-The server speaks MCP over stdio. It reads only `VKSPEC_DATA_DIR` and `VKSPEC_LOG_TOOLS` (set the latter to `1` for
-per-tool timing logs on stderr); `deno task start` and `run.sh` grant the required read/environment access. If `data/`
-is missing, the server exits with the exact command to run.
+The server speaks MCP over stdio. Of the `VKSPEC_*` variables, the server uses only `VKSPEC_DATA_DIR` and
+`VKSPEC_LOG_TOOLS` (set the latter to `1` for per-tool timing logs on stderr); `VKSPEC_HTML` and `VKSPEC_URL` affect
+prep only. `deno task start` and `run.sh` grant the required read/environment access. Without an override, the server
+loads `data/` next to `config.js`, so it works from any working directory. If that directory is missing, the server
+exits with the exact command to run.
 
 ## MCP client configuration
 
@@ -103,7 +105,7 @@ Claude Desktop / Cline (`mcpServers` key):
 > Clients launch the command without a shell, so `~` is not expanded and relative `data/` paths may resolve outside this
 > repository. Use the absolute paths shown; `--allow-env` is required for `VKSPEC_DATA_DIR`. `cwd` is supported by VS
 > Code and Cline but unnecessary with absolute paths, and is not documented for Claude Desktop. Without a reachable
-> dataset, the server exits with `No dataset found in data`, which clients report as `-32000 connection closed`.
+> dataset, the server exits with `No dataset found`, which clients report as `-32000 connection closed`.
 
 ## Tools
 
@@ -130,6 +132,50 @@ Claude Desktop / Cline (`mcpServers` key):
 { "format": "VK_FORMAT_ASTC_4x4_UNORM_BLOCK" }                           // vkspec_format_compatibility
 { "text": "Validation Error: [ VUID-vkCreateBuffer-flags-00911 ] ..." }  // vkspec_explain
 ```
+
+## Standalone executable
+
+Deno allows for building a standalone executable for the current OS and architecture, after `deno task prep`:
+
+```sh
+deno task compile    # writes ./vulkan-spec-mcp; embeds code and dependencies only
+./vulkan-spec-mcp    # MCP over stdio; reads ./data/ next to the executable
+```
+
+The binary embeds the JavaScript entrypoint and pinned dependencies, but **not** the generated dataset. At runtime it
+reads the same seven artifacts from an on-disk `data/` directory that `deno run main.js` uses. Keep `data/` next to the
+executable, or set `VKSPEC_DATA_DIR` to an absolute path; no particular cwd is required. The prep-only source document
+is not needed at runtime. To pick up a newer specification, run `deno task prep`; a recompile is only needed when the
+JavaScript or dependencies change. Point an MCP client at the absolute executable path; `VKSPEC_DATA_DIR` is optional.
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "vulkan-spec-mcp": {
+      "type": "stdio",
+      "command": "/home/you/git/vulkan-spec-mcp/vulkan-spec-mcp"
+    }
+  }
+}
+```
+
+Claude Desktop / Cline (`mcpServers` key):
+
+```json
+{
+  "mcpServers": {
+    "vulkan-spec-mcp": {
+      "command": "/home/you/git/vulkan-spec-mcp/vulkan-spec-mcp"
+    }
+  }
+}
+```
+
+Replace the path with the absolute location of your binary; on Windows use the `.exe` name and escaped backslashes, for
+example `"C:\\tools\\vulkan-spec-mcp.exe"`. No `args`, `cwd`, or `env` entries are needed as long as `data/` sits beside
+the executable. If you move the binary without its `data/` directory, add `VKSPEC_DATA_DIR` to `env`.
 
 ## How it works
 
@@ -205,4 +251,3 @@ is not affiliated with or endorsed by The Khronos Group.
 
 The project's source code and documentation are licensed under the [Apache License, Version 2.0](LICENSE), copyright
 2026 dustContributor. Contributions are accepted under the same license (Apache-2.0 §5).
-

@@ -1,9 +1,9 @@
 import { assertEquals, assertStringIncludes } from '@std/assert'
-import { fileURLToPath } from 'node:url'
+import { fromFileUrl } from '@std/path'
 import { buildDataset, buildManifest, writeDataset } from '../prep.js'
 
 const html = await Deno.readTextFile(new URL('./fixtures/mini.html', import.meta.url))
-const projectRoot = fileURLToPath(new URL('..', import.meta.url))
+const projectRoot = fromFileUrl(new URL('..', import.meta.url))
 
 /**
  * Spawns `main.js` over stdio and returns a tiny JSON-RPC client.

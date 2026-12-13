@@ -1,6 +1,10 @@
 # Generated search data (rebuild with: deno task prep)
 data/
 
+# Compiled executable
+/vulkan-spec-mcp
+/vulkan-spec-mcp.exe
+
 # Local overrides
 *.log
 

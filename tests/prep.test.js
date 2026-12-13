@@ -1,5 +1,5 @@
 import { assertEquals } from '@std/assert'
-import { join } from 'node:path'
+import { join } from '@std/path'
 import { ARTIFACTS, buildDataset, buildManifest, summarizeDataset, validateDataset, writeDataset } from '../prep.js'
 
 const html = await Deno.readTextFile(new URL('./fixtures/mini.html', import.meta.url))

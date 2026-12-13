@@ -1,9 +1,8 @@
 import { assertEquals, assertRejects, assertThrows } from '@std/assert'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fromFileUrl, join } from '@std/path'
 import { downloadSpec, ensureSpecFile, resolveSpecSource, specCandidates } from '../source.js'
 
-const fixturePath = fileURLToPath(new URL('./fixtures/mini.html', import.meta.url))
+const fixturePath = fromFileUrl(new URL('./fixtures/mini.html', import.meta.url))
 const fixtureHtml = await Deno.readTextFile(fixturePath)
 
 /** @param {string} path */

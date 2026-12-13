@@ -1,5 +1,5 @@
-import { join } from 'node:path'
-import { DATA_DIR, DATA_FORMAT } from './config.js'
+import { join } from '@std/path'
+import { DATA_FORMAT, RUNTIME_DATA_DIR } from './config.js'
 import { sectionAtOffset } from './utils.js'
 
 /**
@@ -111,7 +111,7 @@ export const buildIndex = (raw) => {
  * @param {string} [dir]
  * @returns {Dataset}
  */
-export const loadDataset = (dir = DATA_DIR) => {
+export const loadDataset = (dir = RUNTIME_DATA_DIR) => {
   /** @param {string} name */
   const read = (name) => Deno.readTextFileSync(join(dir, name))
   /** @param {string} name */

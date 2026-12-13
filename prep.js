@@ -1,4 +1,4 @@
-import { join } from 'node:path'
+import { join } from '@std/path'
 import { MAX_FRAGMENT_CHARS } from './config.js'
 import { renderSpec } from './html/render.js'
 

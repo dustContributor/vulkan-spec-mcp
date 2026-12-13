@@ -1,3 +1,4 @@
+import { dirname, join } from '@std/path'
 import { envGet } from './utils.js'
 
 /** File name of the specification document. */
@@ -10,8 +11,30 @@ export const SPEC_HTML = envGet('VKSPEC_HTML') ?? null
 export const SPEC_URL = envGet('VKSPEC_URL') ??
   'https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html'
 
-/** Directory holding the generated artifacts. */
-export const DATA_DIR = envGet('VKSPEC_DATA_DIR') ?? 'data'
+const dataDirEnv = envGet('VKSPEC_DATA_DIR')
+
+/** Directory holding the generated artifacts, used by prep relative to the current directory. */
+export const DATA_DIR = dataDirEnv ?? 'data'
+
+/**
+ * Resolves the directory the server loads at runtime.
+ *
+ * Source runs use `data/` next to this module. Compiled executables use `data/` next to the executable, because their
+ * `import.meta.dirname` points into Deno's embedded module filesystem. `VKSPEC_DATA_DIR` overrides both.
+ * @param {{env?:string|undefined, standalone?:boolean, execPath?:string, moduleDir?:string}} [options]
+ */
+export const resolveRuntimeDataDir = (options = {}) => {
+  const override = 'env' in options ? options.env : envGet('VKSPEC_DATA_DIR')
+  if (override) return override
+  const standalone = options.standalone ?? Deno.build.standalone
+  const base = standalone
+    ? dirname(options.execPath ?? Deno.execPath())
+    : options.moduleDir ?? import.meta.dirname ?? '.'
+  return join(base, 'data')
+}
+
+/** Directory loaded by the server. */
+export const RUNTIME_DATA_DIR = resolveRuntimeDataDir({ env: dataDirEnv })
 
 /** Bumped whenever the on-disk artifact layout changes. */
 export const DATA_FORMAT = 1
